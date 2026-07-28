@@ -6,13 +6,38 @@
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <h1>Sudoku Game</h1>
-  <div id="sudoku-board"></div>
-  <div class="controls">
-    <button id="new-game">New Game</button>
-    <button id="check-solution">Check Solution</button>
-    <span id="message"></span>
-  </div>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Sudoku Game</h1>
+      </div>
+      <div id="timer">Time: 00:00</div>
+    </header>
+
+    <div class="content-grid">
+      <section class="game-panel">
+        <div class="controls">
+          <label for="difficulty">Difficulty:</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <button id="new-game">New Game</button>
+          <button id="hint">Hint</button>
+          <button id="check-solution">Check Solution</button>
+          <button id="theme-toggle">Dark Mode</button>
+          <span id="message"></span>
+        </div>
+        <div id="sudoku-board"></div>
+      </section>
+
+      <aside id="leaderboard-container">
+        <h2>Top 10 Leaderboard</h2>
+        <ol id="leaderboard"></ol>
+      </aside>
+    </div>
+
   <script src="/static/main.js"></script>
 </body>
 </html>

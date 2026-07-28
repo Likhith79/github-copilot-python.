@@ -1,60 +1,209 @@
-# Refactor a Sudoku Game written in Python Flask
+# Sudoku Game using Flask & GitHub Copilot
 
-Use this simple Sudoku game as a starting point to practice your skills with GitHub Copilot. The goal is to refactor the code to use modern technologies, while also adding new features and improving the overall user experience.
+A modern Sudoku web application built with **Python Flask** and enhanced using **GitHub Copilot**. The project refactors a legacy Sudoku implementation into a modular, responsive application with improved game logic, UI, and user experience.
 
-## Getting Started
+---
 
-Follow these instructions to get a copy of the project up and running on your local machine.
+## Running Tests
 
-### Dependencies
+Activate the virtual environment
 
-```
-- Modern web browser (Chrome, Firefox, Edge, etc.)
+source starter/.venv/bin/activate
+
+Install development dependencies
+
+pip install -r requirements-dev.txt
+
+Run tests
+
+python3 -m pytest -q
+
+
+
+## Features
+
+- ✅ Valid Sudoku puzzle generation
+- ✅ Unique solution validation
+- ✅ Difficulty levels (Easy, Medium, Hard)
+- ✅ Locked prefilled cells
+- ✅ Live input validation
+- ✅ Check Puzzle button
+- ✅ Hint button
+- ✅ Timer
+- ✅ Dark/Light Mode
+- ✅ Responsive layout
+- ✅ Modern UI
+- ✅ Top 10 Leaderboard
+- ✅ Local Storage support
+- ✅ Player name entry after completing the puzzle
+- ✅ Congratulations message on successful completion
+
+---
+
+## Technologies Used
+
 - Python 3
+- Flask
+- HTML5
+- CSS3
+- JavaScript (ES6)
+- GitHub Copilot
+- Pytest
+
+---
+
+## Installation
+
+### Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/github-copilot-python.git
+cd github-copilot-python
 ```
 
-### Installation
-
-1. Fork this repository to your GitHub account. (You can use the "Fork" button on the top right corner of the repository page.)
-
-2. Clone your forked repository to your local machine.
-
-3. Open a terminal window and navigate to the "github-copilot-python/starter" directory.
-
-4. Create a Python virtual environment and activate it (optional but highly recommended).
+### Create a virtual environment
 
 ```bash
 python3 -m venv .venv
+```
+
+### Activate the environment
+
+macOS / Linux
+
+```bash
 source .venv/bin/activate
 ```
 
-5. Install required Python packages.
+Windows
 
 ```bash
-pip install -r requirements.txt
+.venv\Scripts\activate
 ```
 
-6. Run the Flask app.
+### Install dependencies
 
 ```bash
+pip install -r starter/requirements.txt
+pip install -r requirements-dev.txt
+```
+
+---
+
+## Running the Application
+
+```bash
+cd starter
 python app.py
 ```
 
-7. Open http://127.0.0.1:5000 in your browser.
+Open your browser and visit
 
-## Project Instructions
+```
+http://127.0.0.1:5000
+```
 
-Use GitHub Copilot to refactor the code for this game to add more advanced features. The goal is to create a more modern and maintainable codebase and add additional functionality to the final product. You can use any combination of code completion and chat features, like Ask, Edit, or Agent modes.
+---
 
-- Errors should be handled gracefully with appropriate messages to the user.
-- Implement a Sudoku board generator that creates a valid Sudoku puzzle with a unique solution.
-- Add a timer to track how long it takes to solve the puzzle.
-- Implement a solution checker that verifies if the user's solution is correct using event delegation.
-- Add a difficulty selector to allow users to choose between easy, medium, and hard puzzles.
-- Add a hint feature that provides clues for the user that are noted with unique colors.
-- Add a check puzzle button that checks the current state of the board against the solution.
-- User should get immediate feedback on their input, such as highlighting invalid entries.
-- Top 10 scores should be saved in local storage and displayed on the page with the user's name, time taken, hints used, and difficulty level.
-- The game should be responsive and work well on both desktop and mobile devices.
-- UI colors should be visually appealing and accessible.
-- Completed and correct puzzles should display a congratulatory message with the time taken and hints used and ask for the user's name for Top 10 times.
+## Running Tests
+
+From the project root:
+
+```bash
+python3 -m pytest -q
+```
+
+Example output
+
+```
+7 passed in 0.3s
+```
+
+---
+
+## Project Structure
+
+```
+github-copilot-python
+│
+├── instruction.md
+├── pytest.ini
+├── requirements-dev.txt
+├── README.md
+├── Screenshots
+│
+└── starter
+    ├── app.py
+    ├── requirements.txt
+    ├── sudoku
+    │   ├── __init__.py
+    │   ├── logic.py
+    │   ├── puzzle.py
+    │   ├── routes.py
+    │   └── validator.py
+    │
+    ├── static
+    │   ├── main.js
+    │   └── styles.css
+    │
+    ├── templates
+    │   └── index.html
+    │
+    └── tests
+```
+
+---
+
+## GitHub Copilot Usage
+
+GitHub Copilot was used throughout the project to:
+
+- Set up the Pytest testing framework
+- Refactor legacy Flask code into reusable modules
+- Generate Sudoku puzzles with a unique solution
+- Implement difficulty levels
+- Add live validation
+- Build the Hint feature
+- Create the Check Puzzle functionality
+- Implement the timer
+- Add the Top 10 Leaderboard
+- Store leaderboard data using Local Storage
+- Improve responsiveness and styling
+- Implement Dark Mode
+- Assist with debugging and code improvements
+
+---
+
+## Screenshots
+
+The **Screenshots** folder includes Copilot conversations for:
+
+- Testing framework setup
+- Unique solution generation
+- Difficulty selector
+- Hint implementation
+- Check Puzzle implementation
+- Leaderboard with Local Storage
+- Dark Mode
+- Responsive UI
+- Styling improvements
+- Rejected Copilot suggestion
+
+---
+
+## Future Improvements
+
+- Note Mode (Pencil Marks)
+- Solver Animation
+- Accessibility (WCAG 2.1 AA)
+- Number Usage Tracking
+- Keyboard Navigation
+- Sound Effects
+
+---
+
+## Author
+
+**Shreyea Vemula**
+
+Built as part of the **Udacity GitHub Copilot Python Project**.

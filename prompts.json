@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Unique Sudoku",
+    "prompt": "Ensure every generated Sudoku puzzle has exactly one valid solution."
+  },
+  {
+    "title": "Leaderboard",
+    "prompt": "Store only the top 10 fastest completion times in localStorage."
+  },
+  {
+    "title": "Difficulty",
+    "prompt": "Generate Easy, Medium, and Hard Sudoku puzzles with different numbers of prefilled cells."
+  },
+  {
+    "title": "Responsive UI",
+    "prompt": "Improve the Sudoku layout for desktop and mobile without changing functionality."
+  },
+  {
+    "title": "Dark Mode",
+    "prompt": "Implement a complete dark mode using CSS variables."
+  }
+]
