@@ -14,6 +14,7 @@ def test_new_game_returns_puzzle(client):
 
     data = response.get_json()
     assert 'puzzle' in data
+    assert 'solution' in data
     assert data['difficulty'] == 'medium'
 
     puzzle = data['puzzle']

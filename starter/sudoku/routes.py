@@ -16,7 +16,7 @@ def register_routes(app, current):
         puzzle, solution = build_puzzle(difficulty)
         current['puzzle'] = puzzle
         current['solution'] = solution
-        return jsonify({'puzzle': puzzle, 'difficulty': difficulty})
+        return jsonify({'puzzle': puzzle, 'solution': solution, 'difficulty': difficulty})
 
     @app.route('/check', methods=['POST'])
     def check_solution():
@@ -26,7 +26,7 @@ def register_routes(app, current):
         if solution is None:
             return jsonify({'error': 'No game in progress'}), 400
         incorrect = find_incorrect_cells(board, solution)
-        return jsonify({'incorrect': incorrect})
+        return jsonify({'incorrect': incorrect, 'solution': solution})
 
     @app.route('/hint', methods=['POST'])
     def hint():

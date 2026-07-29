@@ -1,6 +1,7 @@
 :root {
     --bg: #eef2ff;
     --surface: #ffffff;
+    --surface-strong: #f8fafc;
     --text: #111827;
     --muted: #4b5563;
     --accent: #2563eb;
@@ -17,12 +18,37 @@
     --message-error: #b91c1c;
     --message-success: #166534;
     --container-gap: 18px;
-    --cell-size: 44px;
+    --cell-size: clamp(32px, 5.2vw, 44px);
+    --leaderboard-row-bg: rgba(37, 99, 235, 0.08);
+    --leaderboard-row-bg-hover: rgba(37, 99, 235, 0.12);
+}
+
+:root[data-theme='dark'] {
+    --bg: #020617;
+    --surface: #0f172a;
+    --surface-strong: #111827;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --border: #334155;
+    --board-bg: #111827;
+    --cell-bg: #0f172a;
+    --cell-alt-bg: #172554;
+    --cell-focus: #1e3a8a;
+    --prefilled-bg: #1e293b;
+    --invalid-bg: #7f1d1d;
+    --button-text: #f8fafc;
+    --shadow: 0 20px 60px rgba(2, 6, 23, 0.55);
+    --message-error: #fca5a5;
+    --message-success: #86efac;
+    --leaderboard-row-bg: rgba(96, 165, 250, 0.16);
+    --leaderboard-row-bg-hover: rgba(96, 165, 250, 0.24);
 }
 
 body {
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: radial-gradient(circle at top, rgba(37, 99, 235, 0.14), transparent 30%), var(--bg);
+    background: radial-gradient(circle at top, rgba(37, 99, 235, 0.16), transparent 30%), var(--bg);
     color: var(--text);
     min-height: 100vh;
     margin: 0;
@@ -30,6 +56,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .app-shell {
@@ -78,15 +105,6 @@ h1 {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: var(--container-gap);
-    align-items: center;
-    margin-bottom: 0;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     gap: var(--container-gap);
     align-items: center;
@@ -128,6 +146,11 @@ button {
     box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
 }
 
+select,
+input {
+    color: var(--text);
+}
+
 button:hover,
 button:focus-visible {
     background: var(--accent-hover);
@@ -160,6 +183,8 @@ button:focus-visible {
 
 #sudoku-board {
     display: inline-block;
+    width: min(100%, calc(var(--cell-size) * 9));
+    max-width: 100%;
     border-radius: 24px;
     border: 2px solid var(--border);
     background: var(--board-bg);
@@ -169,12 +194,15 @@ button:focus-visible {
 }
 
 .sudoku-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    width: 100%;
 }
 
 .sudoku-cell {
-    width: var(--cell-size);
-    height: var(--cell-size);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
     border: 1px solid var(--border);
     text-align: center;
     font-size: clamp(1rem, 1.6vw, 1.3rem);
@@ -182,6 +210,7 @@ button:focus-visible {
     background: var(--cell-bg);
     color: var(--text);
     transition: background 0.2s, color 0.2s, border-color 0.2s;
+    box-sizing: border-box;
 }
 
 .sudoku-cell:focus {
@@ -199,28 +228,19 @@ button:focus-visible {
     background: var(--invalid-bg);
 }
 
-.sudoku-row:nth-child(3) .sudoku-cell,
-.sudoku-row:nth-child(6) .sudoku-cell {
+.sudoku-row:nth-child(3n) .sudoku-cell,
+.sudoku-row:nth-child(6n) .sudoku-cell {
     border-bottom: 3px solid var(--border);
 }
 
-.sudoku-row .sudoku-cell:nth-child(3),
-.sudoku-row .sudoku-cell:nth-child(6) {
+.sudoku-row .sudoku-cell:nth-child(3n),
+.sudoku-row .sudoku-cell:nth-child(6n) {
     border-right: 3px solid var(--border);
 }
 
-/* Subtle 3×3 block shading */
 .sudoku-row:nth-child(-n+3) .sudoku-cell:nth-child(-n+3),
 .sudoku-row:nth-child(-n+3) .sudoku-cell:nth-child(n+7),
-.sudoku-row:nth-child(4) .sudoku-cell:nth-child(4),
-.sudoku-row:nth-child(4) .sudoku-cell:nth-child(5),
-.sudoku-row:nth-child(4) .sudoku-cell:nth-child(6),
-.sudoku-row:nth-child(5) .sudoku-cell:nth-child(4),
-.sudoku-row:nth-child(5) .sudoku-cell:nth-child(5),
-.sudoku-row:nth-child(5) .sudoku-cell:nth-child(6),
-.sudoku-row:nth-child(6) .sudoku-cell:nth-child(4),
-.sudoku-row:nth-child(6) .sudoku-cell:nth-child(5),
-.sudoku-row:nth-child(6) .sudoku-cell:nth-child(6),
+.sudoku-row:nth-child(n+4):nth-child(-n+6) .sudoku-cell:nth-child(n+4):nth-child(-n+6),
 .sudoku-row:nth-child(n+7) .sudoku-cell:nth-child(-n+3),
 .sudoku-row:nth-child(n+7) .sudoku-cell:nth-child(n+7) {
     background: var(--cell-alt-bg);
@@ -234,6 +254,7 @@ button:focus-visible {
     padding: 22px 22px 24px;
     margin: 0 auto 36px;
     text-align: left;
+    overflow: hidden;
 }
 
 #leaderboard-container h2 {
@@ -249,16 +270,20 @@ button:focus-visible {
 
 #leaderboard li {
     display: grid;
-    grid-template-columns: 36px 1.4fr 1fr 1fr 1fr;
+    grid-template-columns: 36px minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
     gap: 12px;
     align-items: center;
     padding: 14px 16px;
     margin-bottom: 10px;
     border-radius: 16px;
-    background: rgba(37, 99, 235, 0.08);
+    background: var(--leaderboard-row-bg);
     color: var(--text);
     line-height: 1.4;
     font-size: 0.98rem;
+}
+
+#leaderboard li:hover {
+    background: var(--leaderboard-row-bg-hover);
 }
 
 .leaderboard-rank {
@@ -274,6 +299,16 @@ button:focus-visible {
 .leaderboard-hints {
     text-align: right;
     color: var(--muted);
+}
+
+@media (max-width: 920px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #leaderboard-container {
+        width: 100%;
+    }
 }
 
 @media (max-width: 760px) {
@@ -309,6 +344,13 @@ button:focus-visible {
     }
 
     :root {
-        --cell-size: min(38px, calc((100vw - 64px) / 9));
+        --cell-size: min(42px, calc((100vw - 64px) / 9));
+    }
+
+    #leaderboard li {
+        grid-template-columns: 32px minmax(0, 1.2fr) repeat(3, minmax(0, 0.85fr));
+        gap: 8px;
+        font-size: 0.9rem;
+        padding: 12px 10px;
     }
 }

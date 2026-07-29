@@ -8,6 +8,8 @@ let currentDifficulty = 'medium';
 let hintsUsed = 0;
 let timerInterval = null;
 let elapsedSeconds = 0;
+let currentSolution = null;
+let checkValidationActive = false;
 
 function getLeaderboard() {
   const raw = localStorage.getItem(LEADERBOARD_KEY);
@@ -32,10 +34,16 @@ function saveTheme(theme) {
 
 function applyTheme(theme) {
   const body = document.body;
+  const root = document.documentElement;
   const toggleButton = document.getElementById('theme-toggle');
-  body.classList.toggle('dark-theme', theme === 'dark');
+  const nextTheme = theme === 'dark' ? 'dark' : 'light';
+
+  root.setAttribute('data-theme', nextTheme);
+  root.style.colorScheme = nextTheme;
+  body.classList.toggle('dark-theme', nextTheme === 'dark');
+
   if (toggleButton) {
-    toggleButton.innerText = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    toggleButton.innerText = nextTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
   }
 }
 
@@ -135,6 +143,9 @@ function createBoardElement() {
         const val = e.target.value.replace(/[^1-9]/g, '');
         e.target.value = val;
         validateBoard();
+        if (checkValidationActive) {
+          refreshCheckHighlights();
+        }
       });
       rowDiv.appendChild(input);
     }
@@ -162,6 +173,8 @@ function renderPuzzle(puz) {
       }
     }
   }
+  checkValidationActive = false;
+  clearCheckHighlights();
   validateBoard();
 }
 
@@ -178,6 +191,66 @@ function getBoardState() {
     }
   }
   return board;
+}
+
+function clearCheckHighlights() {
+  const boardDiv = document.getElementById('sudoku-board');
+  if (!boardDiv) return;
+  const inputs = boardDiv.getElementsByTagName('input');
+  Array.from(inputs).forEach((input) => {
+    input.classList.remove('incorrect', 'invalid');
+  });
+}
+
+function getSolutionMismatchIndices(solution) {
+  if (!solution) {
+    return new Set();
+  }
+
+  const board = getBoardState();
+  const mismatches = new Set();
+  for (let i = 0; i < SIZE; i++) {
+    for (let j = 0; j < SIZE; j++) {
+      const idx = i * SIZE + j;
+      const cellValue = board[i][j];
+      const expectedValue = solution[i][j];
+      const input = document.querySelector(`.sudoku-cell[data-row="${i}"][data-col="${j}"]`);
+      if (!input || input.disabled) {
+        continue;
+      }
+      if (cellValue === 0 || cellValue !== expectedValue) {
+        mismatches.add(idx);
+      }
+    }
+  }
+  return mismatches;
+}
+
+function applyCheckResults(incorrectIndices) {
+  const boardDiv = document.getElementById('sudoku-board');
+  if (!boardDiv) return;
+  const inputs = boardDiv.getElementsByTagName('input');
+  Array.from(inputs).forEach((input) => {
+    if (input.disabled) return;
+    input.classList.remove('incorrect');
+
+    const row = Number(input.dataset.row);
+    const col = Number(input.dataset.col);
+    const idx = row * SIZE + col;
+    const isEmpty = input.value === '';
+    if (incorrectIndices.has(idx) || isEmpty) {
+      input.classList.add('incorrect');
+    }
+  });
+}
+
+function refreshCheckHighlights(solution = currentSolution) {
+  if (!checkValidationActive) {
+    return;
+  }
+  clearCheckHighlights();
+  const incorrectIndices = getSolutionMismatchIndices(solution);
+  applyCheckResults(incorrectIndices);
 }
 
 function validateBoard() {
@@ -233,6 +306,7 @@ async function newGame() {
   const difficulty = document.getElementById('difficulty').value;
   const res = await fetch(`/new?difficulty=${difficulty}`);
   const data = await res.json();
+  currentSolution = data.solution || null;
   renderPuzzle(data.puzzle);
   document.getElementById('message').innerText = '';
   hintsUsed = 0;
@@ -264,15 +338,14 @@ async function checkSolution() {
     msg.innerText = data.error;
     return;
   }
-  const incorrect = new Set(data.incorrect.map(x => x[0]*SIZE + x[1]));
-  for (let idx = 0; idx < inputs.length; idx++) {
-    const inp = inputs[idx];
-    if (inp.disabled) continue;
-    inp.className = 'sudoku-cell';
-    if (incorrect.has(idx)) {
-      inp.className = 'sudoku-cell incorrect';
-    }
-  }
+  checkValidationActive = true;
+  const solution = data.solution || currentSolution;
+  clearCheckHighlights();
+
+  const incorrect = solution
+    ? getSolutionMismatchIndices(solution)
+    : new Set(data.incorrect.map(x => x[0]*SIZE + x[1]));
+  applyCheckResults(incorrect);
   if (incorrect.size === 0) {
     stopTimer();
     msg.style.color = '#388e3c';
@@ -312,6 +385,9 @@ async function requestHint() {
     hintsUsed += 1;
   }
   validateBoard();
+  if (checkValidationActive) {
+    refreshCheckHighlights();
+  }
   msg.style.color = '#388e3c';
   msg.innerText = 'Hint applied.';
 }
